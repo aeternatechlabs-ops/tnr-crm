@@ -24,7 +24,7 @@ export default function Enquiries() {
                     <Td>
                       <div className="flex flex-wrap gap-2">
                         {e.st === "New" && <button className={btnAlt} onClick={() => update((p) => ({ ...p, enq: p.enq.map((x) => (x.id === e.id ? { ...x, st: "Contacted" } : x)) }), "Enquiry marked contacted: " + e.name)}><PhoneCall className="size-4" aria-hidden /> Mark contacted</button>}
-                        {e.st !== "Converted" && <button className={btn} onClick={() => { update((p) => ({ ...p, enq: p.enq.map((x) => (x.id === e.id ? { ...x, st: "Converted" } : x)) }), "Enquiry converted: " + e.name); setPre(e.name); router.push("/new"); }}>Convert to matter</button>}
+                        {e.st !== "Converted" && <button className={btn} onClick={() => { update((p) => ({ ...p, enq: p.enq.map((x) => (x.id === e.id ? { ...x, st: "Converted" } : x)) }), "Enquiry converted: " + e.name); setPre(e.name); router.push("/new"); }}>Convert to case</button>}
                       </div>
                     </Td>
                   </tr>

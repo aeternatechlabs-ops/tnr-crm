@@ -21,7 +21,7 @@ export default function CaseProfile() {
 
   const edit = (f: (m: Matter) => Matter, note: string) => { update((p) => ({ ...p, cases: p.cases.map((x) => (x.id === c.id ? f(x) : x)) }), `${c.title}: ${note}`); setMsg(note); };
   const r = rem(c, d.cfg), lit = c.type === "Litigation";
-  const dflt = `Hello ${c.client}, this is TNR Law Associates. ${c.os ? `Your case ${c.os}` : "Your matter"} is listed on ${fmt(c.next)}. Please call us if you have any questions.`;
+  const dflt = `Hello ${c.client}, this is TNR Law Associates. Your case${c.os ? ` ${c.os}` : ""} is listed on ${fmt(c.next)}. Please call us if you have any questions.`;
   const text = wa || dflt, digits = (c.phone || "").replace(/\D/g, "");
   const link = `https://wa.me/${digits.length === 10 ? "91" + digits : digits}?text=${encodeURIComponent(text)}`;
   const form = (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); return { v: new FormData(e.currentTarget), f: e.currentTarget }; };
@@ -58,7 +58,7 @@ export default function CaseProfile() {
           <div className="grid gap-5 lg:grid-cols-2">
             <Panel title="Case profile">
               <dl className="grid grid-cols-[130px_1fr] gap-x-3 gap-y-2.5">
-                {[["Matter type", c.type], ["Case number", c.os || "None"], ["CNR", c.cnr || "None"], ["Court", c.court || "Not applicable"], ["Stage", c.stage], ["Date recorded", fmt(c.set)]].map(([k, v]) => (
+                {[["Case type", c.type], ["Case number", c.os || "None"], ["CNR", c.cnr || "None"], ["Court", c.court || "Not applicable"], ["Stage", c.stage], ["Date recorded", fmt(c.set)]].map(([k, v]) => (
                   <div key={k} className="contents"><dt className="text-ink2">{k}</dt><dd className="font-medium">{v}</dd></div>
                 ))}
               </dl>
@@ -90,7 +90,7 @@ export default function CaseProfile() {
                 edit((m) => ({ ...m, hist: [{ at: iso(0), o, n: String(v.get("n") || "") }, ...m.hist], next: gone ? "" : String(v.get("d") || ""), set: gone ? m.set : iso(0), stage: gone ? "Disposed" : o.includes("Appeal") ? "Appeal" : m.stage }), "Update saved, reminders rescheduled");
               }}>
                 <label className={lbl}>Next date<input className={input} type="date" name="d" defaultValue={c.next} /></label>
-                <label className={lbl}>Outcome<select className={input} name="o"><option>Adjourned to next date</option><option>Appeal or revision to higher court</option><option>Judgment delivered, matter disposed</option></select></label>
+                <label className={lbl}>Outcome<select className={input} name="o"><option>Adjourned to next date</option><option>Appeal or revision to higher court</option><option>Judgment delivered, case disposed</option></select></label>
                 <label className={`${lbl} sm:col-span-2`}>Note<input className={input} name="n" placeholder="What happened at the hearing" /></label>
                 <div className="sm:col-span-2"><button className={btn} type="submit"><Check className="size-5" aria-hidden /> Save update</button></div>
               </form>
@@ -118,7 +118,7 @@ export default function CaseProfile() {
               <label className={`${lbl} flex-1`}>Add a note<input className={input} name="t" required /></label>
               <button className={btn} type="submit"><Plus className="size-5" aria-hidden /> Add note</button>
             </form>
-            {c.notes.length ? <ol className="grid gap-4 border-l-2 border-line pl-5">{c.notes.map((n, i) => <li key={i}><b>{fmt(n.at)}</b> · {n.by}<span className="block text-ink2">{n.t}</span></li>)}</ol> : <Empty>No notes yet. Add the first note about this matter.</Empty>}
+            {c.notes.length ? <ol className="grid gap-4 border-l-2 border-line pl-5">{c.notes.map((n, i) => <li key={i}><b>{fmt(n.at)}</b> · {n.by}<span className="block text-ink2">{n.t}</span></li>)}</ol> : <Empty>No notes yet. Add the first note about this case.</Empty>}
           </Panel>
         )}
 
@@ -135,7 +135,7 @@ export default function CaseProfile() {
 
         {tab === "Timeline" && (
           <Panel title="Timeline">
-            {timeline.length ? <ol className="grid gap-4 border-l-2 border-line pl-5">{timeline.map((x, i) => <li key={i}><b>{fmt(x.at)}</b> · {x.t}<span className="block text-ink2">{x.n || "No note"}</span></li>)}</ol> : <Empty>Nothing has happened on this matter yet.</Empty>}
+            {timeline.length ? <ol className="grid gap-4 border-l-2 border-line pl-5">{timeline.map((x, i) => <li key={i}><b>{fmt(x.at)}</b> · {x.t}<span className="block text-ink2">{x.n || "No note"}</span></li>)}</ol> : <Empty>Nothing has happened on this case yet.</Empty>}
           </Panel>
         )}
       </div>

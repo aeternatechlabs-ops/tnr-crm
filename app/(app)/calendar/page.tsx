@@ -23,7 +23,7 @@ export default function Calendar() {
 
   return (
     <>
-      <PageHead title="Calendar" sub="Hearing dates and deliverables. Choose a day to see its matters." />
+      <PageHead title="Calendar" sub="Hearing dates and deliverables. Choose a day to see its cases." />
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
         <Panel title={base.toLocaleDateString("en-IN", { month: "long", year: "numeric" })} action={
           <div className="flex gap-2">
@@ -37,7 +37,7 @@ export default function Calendar() {
             {Array.from({ length: count }, (_, i) => {
               const day = key(i + 1), n = by(day).length, on = active === day;
               return (
-                <button key={day} onClick={() => setSel(day)} aria-pressed={on} aria-label={`${fmt(day)}, ${n} ${n === 1 ? "matter" : "matters"}`}
+                <button key={day} onClick={() => setSel(day)} aria-pressed={on} aria-label={`${fmt(day)}, ${n} ${n === 1 ? "case" : "cases"}`}
                   className={`flex min-h-16 flex-col items-center justify-start gap-1 rounded-lg border pt-2 text-center ${on ? "border-ink bg-ink text-white" : day === today ? "border-brass bg-brassl" : "border-line bg-white hover:bg-mist"}`}>
                   <span className="font-semibold leading-none">{i + 1}</span>
                   {n > 0 && <span className={`rounded-full px-1.5 text-xs font-semibold leading-5 ${on ? "bg-white text-ink" : "bg-brass text-white"}`}>{n}</span>}
@@ -46,14 +46,14 @@ export default function Calendar() {
             })}
           </div>
         </Panel>
-        <Panel title={`Matters on ${fmt(active)}`}>
+        <Panel title={`Cases on ${fmt(active)}`}>
           {by(active).length ? (
             <ul className="grid gap-3">{by(active).map((c) => <li key={c.id} className="rounded-xl border border-line p-4"><Link href={`/cases/${c.id}`} className="font-semibold underline-offset-4 hover:underline">{c.title}</Link><span className="block text-sm text-ink2">{c.client} · {c.court || "Advisory"}</span></li>)}</ul>
           ) : <Empty>Nothing is listed on this day.</Empty>}
         </Panel>
       </div>
       <Panel title="All upcoming dates" className="mt-5">
-        {upcoming.length ? <MatterTable list={upcoming} /> : <Empty>No upcoming dates. Record a next date on a matter.</Empty>}
+        {upcoming.length ? <MatterTable list={upcoming} /> : <Empty>No upcoming dates. Record a next date on a case.</Empty>}
       </Panel>
     </>
   );

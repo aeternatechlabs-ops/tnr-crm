@@ -70,7 +70,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           </form>
           <Tag tone="info">Demo data</Tag>
           <span className="hidden text-sm text-ink2 md:inline">{fmt(iso(0))}</span>
-          <Link href="/new" className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-md bg-brass px-4 font-semibold text-white hover:bg-[#6f4710] focus-visible:outline-ink"><Plus className="size-5" aria-hidden /> New matter</Link>
+          <Link href="/new" className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-md bg-brass px-4 font-semibold text-white hover:bg-[#6f4710] focus-visible:outline-ink"><Plus className="size-5" aria-hidden /> New case</Link>
         </div>
         <main className="px-4 py-6 md:px-8 md:py-8"><div className="mx-auto max-w-[1180px]">{children}</div></main>
       </div>

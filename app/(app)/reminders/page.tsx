@@ -14,7 +14,7 @@ export default function Reminders() {
         {l.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
-              <thead><tr><Th>Date</Th><Th>Reminder</Th><Th>Matter</Th><Th>Status</Th></tr></thead>
+              <thead><tr><Th>Date</Th><Th>Reminder</Th><Th>Case</Th><Th>Status</Th></tr></thead>
               <tbody>
                 {l.map((o) => (
                   <tr key={o.c.id + o.x.l} className="hover:bg-paper">
@@ -26,7 +26,7 @@ export default function Reminders() {
               </tbody>
             </table>
           </div>
-        ) : <Empty>No reminders yet. Record a next date on a matter.</Empty>}
+        ) : <Empty>No reminders yet. Record a next date on a case.</Empty>}
       </Panel>
     </>
   );

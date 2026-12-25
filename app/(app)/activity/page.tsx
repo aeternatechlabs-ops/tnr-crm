@@ -17,7 +17,7 @@ export default function Activity() {
               <tbody>{d.log.map((l, i) => <tr key={i}><Td>{fmt(l.at)}</Td><Td>{l.by}</Td><Td>{l.t}</Td></tr>)}</tbody>
             </table>
           </div>
-        ) : <Empty>No changes yet. Edits to matters, notes and settings appear here.</Empty>}
+        ) : <Empty>No changes yet. Edits to cases, notes and settings appear here.</Empty>}
       </Panel>
     </>
   );

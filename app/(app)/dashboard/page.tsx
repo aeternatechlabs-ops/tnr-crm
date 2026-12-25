@@ -13,7 +13,7 @@ export default function Dashboard() {
   const miss = open.filter((c) => c.type === "Litigation" && !c.next);
   const fresh = d.enq.filter((e) => e.st === "New");
   const stats = [
-    { i: Briefcase, n: open.length, l: "Active matters" },
+    { i: Briefcase, n: open.length, l: "Active cases" },
     { i: CalendarDays, n: wk.length, l: "Dates in 7 days" },
     { i: AlertTriangle, n: miss.length, l: "Missing next date", warn: miss.length > 0 },
     { i: Inbox, n: fresh.length, l: "New enquiries" },
@@ -63,14 +63,14 @@ export default function Dashboard() {
               {load.map((x) => (
                 <li key={x.a}>
                   <div className="mb-1 flex justify-between text-sm"><span>{x.a}</span><span className="font-semibold">{x.n}</span></div>
-                  <div className="h-2.5 rounded-full bg-mist" role="img" aria-label={`${x.a}: ${x.n} matters`}><div className="h-2.5 rounded-full bg-ink" style={{ width: `${(x.n / maxLoad) * 100}%` }} /></div>
+                  <div className="h-2.5 rounded-full bg-mist" role="img" aria-label={`${x.a}: ${x.n} cases`}><div className="h-2.5 rounded-full bg-ink" style={{ width: `${(x.n / maxLoad) * 100}%` }} /></div>
                 </li>
               ))}
             </ul>
           </Panel>
         </div>
       </div>
-      <Panel title="Court matters by level" className="mt-5">
+      <Panel title="Court cases by level" className="mt-5">
         <ul className="grid gap-4 sm:grid-cols-4">
           {byCourt.map((x) => (
             <li key={x.c} className="rounded-xl bg-paper p-4">

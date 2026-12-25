@@ -25,7 +25,7 @@ export default function Cases() {
   };
   return (
     <>
-      <PageHead title="Cases" sub={`${list.length} of ${d.cases.length} matters shown.`} action={<div className="flex gap-2"><button className={btnAlt} onClick={exp}><Download className="size-5" aria-hidden /> Export CSV</button></div>} />
+      <PageHead title="Cases" sub={`${list.length} of ${d.cases.length} cases shown.`} action={<div className="flex gap-2"><button className={btnAlt} onClick={exp}><Download className="size-5" aria-hidden /> Export CSV</button></div>} />
       <Panel>
         <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className={lbl}>Search<input className={input} type="search" value={q} onChange={(e) => router.replace(e.target.value ? `/cases?q=${encodeURIComponent(e.target.value)}` : "/cases")} placeholder="Title, client or case number" /></label>

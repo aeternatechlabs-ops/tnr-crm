@@ -10,12 +10,12 @@ export default function Clients() {
   const names = Object.keys(by);
   return (
     <>
-      <PageHead title="Clients" sub={`${names.length} clients and their matters.`} />
+      <PageHead title="Clients" sub={`${names.length} clients and their cases.`} />
       <Panel>
         {names.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
-              <thead><tr><Th>Client</Th><Th>Matters</Th><Th>Advocates</Th><Th>Next date</Th></tr></thead>
+              <thead><tr><Th>Client</Th><Th>Cases</Th><Th>Advocates</Th><Th>Next date</Th></tr></thead>
               <tbody>
                 {names.map((n) => {
                   const l = by[n] ?? [];
@@ -32,7 +32,7 @@ export default function Clients() {
               </tbody>
             </table>
           </div>
-        ) : <Empty>No clients yet. Convert an enquiry or create a matter.</Empty>}
+        ) : <Empty>No clients yet. Convert an enquiry or create a case.</Empty>}
       </Panel>
     </>
   );

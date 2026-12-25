@@ -9,7 +9,7 @@ import { useCRM, type Role } from "@/lib/store";
 
 const roles: { r: Role; icon: typeof ShieldCheck; d: string }[] = [
   { r: "Partner", icon: ShieldCheck, d: "Sees everything, changes reminder timing and reads the activity log." },
-  { r: "Advocate", icon: Briefcase, d: "Works on matters, records hearings and changes the assigned advocate." },
+  { r: "Advocate", icon: Briefcase, d: "Works on cases, records hearings and changes the assigned advocate." },
   { r: "Clerk", icon: UserRound, d: "Records hearing dates and notes. Cannot change the assigned advocate." },
 ];
 
@@ -33,10 +33,10 @@ export default function Login() {
         <div className="absolute inset-0 flex flex-col justify-end px-7 pb-8 pt-8 text-white sm:px-10 lg:px-14 lg:pb-14">
           <div className="max-w-lg">
             <h1 className="text-balance text-[clamp(1.75rem,3.1vw,3.35rem)] leading-[1.08] text-white">
-              A clearer view of every matter.
+              A clearer view of every case.
             </h1>
             <p className="mt-4 hidden max-w-[33rem] text-base leading-relaxed text-[#f7eae8] sm:block lg:text-lg">
-              Every matter, hearing date and reminder for TNR Law Associates in one place.
+              Every case, hearing date and reminder for TNR Law Associates in one place.
             </p>
           </div>
         </div>

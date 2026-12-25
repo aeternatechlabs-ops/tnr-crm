@@ -40,11 +40,11 @@ export const Th = ({ children }: { children: ReactNode }) => <th scope="col" cla
 export const Td = ({ children, className = "" }: { children: ReactNode; className?: string }) => <td className={`border-b border-line p-3 align-top ${className}`}>{children}</td>;
 
 export function MatterTable({ list }: { list: Matter[] }) {
-  if (!list.length) return <Empty>No matters match. Clear the search or create a new matter.</Empty>;
+  if (!list.length) return <Empty>No cases match. Clear the search or create a new case.</Empty>;
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[760px]">
-        <thead><tr><Th>Matter</Th><Th>Case no.</Th><Th>Court</Th><Th>Advocate</Th><Th>Next date</Th><Th>Status</Th></tr></thead>
+        <thead><tr><Th>Case</Th><Th>Case no.</Th><Th>Court</Th><Th>Advocate</Th><Th>Next date</Th><Th>Status</Th></tr></thead>
         <tbody>
           {list.map((c) => (
             <tr key={c.id} className="hover:bg-paper">
